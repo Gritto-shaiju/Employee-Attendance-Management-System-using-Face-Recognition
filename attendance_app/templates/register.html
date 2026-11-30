@@ -1,0 +1,40 @@
+{% extends "commonpage.html" %}
+
+{% block title %}New Employee{% endblock %}
+
+{% block content %}
+
+<body>
+    <h1>Register New Employee</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="name">Employee Name</label>
+        <input type="text" id="name" name="name" required><br><br>
+        <label for="department">Department</label>
+        <select id="department" name="department" required>
+            <option value="" disabled selected>-- Choose Department --</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Operations">Operations</option>
+            <option value="Sales">Sales</option>
+            <option value="IT">IT</option>    
+        </select><br><br>    
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+            <option value="" disabled selected>-- Choose Role --</option>
+            <option value="Manager">Manager</option>
+            <option value="Executive">Exicutive</option>
+            <option value="Analyst">Analyst</option>
+            <option value="Engineer">Engineer</option>
+        </select><br><br> 
+        <label for="joining_date">Joining Date</label>
+        <input type="date" id="joining_date" name="joining_date" required><br><br>
+        <label for="image">Passport Size Image of Employee</label>
+        <input type="file" id="image" name="image" accept="image/*" required><br><br>
+        <input type="submit" value="Register">
+    </form>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+</body>
+{% endblock %}

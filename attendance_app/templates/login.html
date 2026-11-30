@@ -1,0 +1,20 @@
+{% extends "commonpage.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<body>
+    <h1>Admin Login</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Admin email</label>
+        <input type="email" name="email" required><br><br>
+        <label>Password</label>
+        <input type="password" name="password" required><br><br>
+        <input type="submit" value="Login">
+    </form>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+{% endblock %}

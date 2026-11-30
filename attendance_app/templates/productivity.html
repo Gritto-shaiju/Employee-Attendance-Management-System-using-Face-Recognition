@@ -1,0 +1,31 @@
+{% extends "commonpage.html" %}
+
+{% block title %}Employee Productivity{% endblock %}
+
+{% block content %}
+<body>
+    <h1>Enter Employee Productivity</h1>
+    <p>{{ date }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <label>Employee Name</label>
+        <select name="employee_name" required>
+            <option value="" disabled selected>-- Choose Employee --</option>
+            {% for emp in employees %}
+                <option value="{{ emp.id }}">{{ emp.name }}</option>
+            {% endfor %}
+        </select>
+        <label for="task_assigned">Task Assigned</label>
+        <input type="number" id="task_assigned" name="task_assigned" required><br><br>
+        <label for="task_completed">Task Completed</label>
+        <input type="number" id="task_completed" name="task_completed" required><br><br>
+        <label for="hours_worked">Hours Worked</label>
+        <input type="number" id="hours_worked" name="hours_worked" required><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+</body>
+
+{% endblock %}

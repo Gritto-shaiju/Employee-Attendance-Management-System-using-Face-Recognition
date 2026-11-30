@@ -1,0 +1,30 @@
+{% extends "commonpage.html" %}
+
+{% block title %}Employee Productivity{% endblock %}
+
+{% block content %}
+
+<body>
+    <h1>Employee leave</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Employee Name</label>
+        <select name="employee_name" required>
+            <option value="" disabled selected>-- Choose Employee --</option>
+            {% for emp in employees %}
+                <option value="{{ emp.id }}">{{ emp.name }}</option>
+            {% endfor %}
+        </select>
+        <label for="leave_type">Leave Type</label>
+        <select id="leave_type" name="leave_type" required>
+            <option value="" disabled selected>-- Choose leave type --</option>
+            <option value="Leave">Leave</option>
+            <option value="Absent">Absent</option>
+        </select><br><br>
+        <input type="submit" value="Submit">
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+    </form>
+</body>
+{% endblock %}

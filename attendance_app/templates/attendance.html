@@ -1,0 +1,41 @@
+{% extends "commonpage.html" %}
+
+{% block title %}Employee Attendance{% endblock %}
+{% block content %}
+<body>
+    <h1>Employee Attendance</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Employee Name</label>
+        <select name="employee_name" required>
+            <option value="" disabled selected>-- Choose Employee Name --</option>
+            {% for emp in employees %}
+                <option value="{{ emp.id }}" data-name="{{ emp.name }}">
+                    {{ emp.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <label for="work_mode">Work Mode:</label>
+        <select id="work_mode" name="work_mode" required>
+            <option value="" disabled selected>-- Choose work mode --</option>
+            <option value="Office">Office</option>
+            <option value="WFH">Work From Home</option>
+        </select><br><br>
+        <input type="hidden" name="employee_name_text" id="employeeNameText">
+        <input type="submit" value="Submit">
+    </form>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+    <script>
+        const empSelect = document.querySelector('select[name="employee_name"]');
+        const empNameInput = document.getElementById('employeeNameText');
+    
+        empSelect.addEventListener('change', function () {
+            const selectedOption = this.options[this.selectedIndex];
+            empNameInput.value = selectedOption.dataset.name;
+        });
+    </script>
+</body>
+
+{% endblock %}

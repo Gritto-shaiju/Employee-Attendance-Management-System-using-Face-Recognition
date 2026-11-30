@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 320px;
+        }
+
+        .card h1 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .btn {
+            background: #f3f4f6;
+            color: #333;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <br>
+    <div class="container">
+
+        <!-- Employee Card -->
+        <div class="card">
+            <h1>Mark Productivity</h1>
+            <p>Mark Productivity of the Employees</p>
+            <a href="/productivity" class="btn btn-primary">
+                Click Here
+            </a>
+        </div>
+
+                <!-- Admin Card -->
+        <div class="card">
+            <h1>New Employee</h1>
+            <p>Register new employee here</p>
+            <a href="/register" class="btn btn-secondary">
+                Click Here
+            </a>
+        </div>
+
+        <div class="card">
+            <h1>Employee Leave</h1>
+            <p>Mark Employee Leave here</p>
+            <a href="/leave" class="btn btn-secondary">
+                Click Here
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
